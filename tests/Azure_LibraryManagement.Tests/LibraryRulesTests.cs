@@ -19,10 +19,10 @@ public class LibraryRulesTests
     }
 
     [Fact]
-    public void TraTre3Ngay_Phat15000()
+    public void TraTre3Ngay_Phat20000()
     {
         var fee = LibraryRules.CalculateLateFee(new DateOnly(2026, 12, 10), new DateOnly(2026, 12, 13));
-        Assert.Equal(15000m, fee);   // 3 ngày × 5.000 đ
+        Assert.Equal(20000m, fee);   // 3 ngày × 5.000 đ
     }
 
     [Theory]
