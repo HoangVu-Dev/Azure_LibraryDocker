@@ -2,7 +2,8 @@
 
 Sinh viên: Nguyễn Hoàng Vũ – MSSV 1645360
 
-- Link GitHub Repository: https://github.com/<tai-khoan>/<ten-repo>
+
+- Link GitHub Repository: https://github.com/HoangVu-Dev/Azure_LibraryDocker
 - File workflow: `.github/workflows/ci.yml`
 
 ## Câu 1. CI là gì? CI giúp ích gì trong quá trình phát triển phần mềm?
