@@ -1,0 +1,54 @@
+services:
+  # ---------- SQL Server ----------
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: library-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD}   # lấy từ file .env, không ghi trong source code
+    volumes:
+      - sqldata:/var/opt/mssql            # dữ liệu nằm trong volume, xóa container không mất
+    networks:
+      - library-net
+    # Không có "ports": SQL Server KHÔNG mở ra ngoài máy, chỉ backend trong network gọi được
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  # ---------- Backend: ASP.NET Core Web API ----------
+  backend:
+    build: ./backend
+    container_name: library-backend
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # "sqlserver" là tên service ở trên -> kết nối qua Docker Network
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=LibraryDb;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - library-net
+    restart: unless-stopped
+
+  # ---------- Frontend: HTML/CSS/JS + Nginx ----------
+  frontend:
+    build: ./frontend
+    container_name: library-frontend
+    ports:
+      - "8080:80"                         # mở trình duyệt: http://localhost:8080
+    depends_on:
+      - backend
+    networks:
+      - library-net
+    restart: unless-stopped
+
+networks:
+  library-net:
+    driver: bridge
+
+volumes:
+  sqldata:

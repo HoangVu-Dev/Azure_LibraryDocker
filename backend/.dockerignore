@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.slnx
+*.sln
+screenshots/
+Properties/launchSettings.json

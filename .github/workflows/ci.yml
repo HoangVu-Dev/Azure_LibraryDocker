@@ -1,0 +1,36 @@
+# CI Pipeline cho Library Management API (Session 13)
+# Tự chạy mỗi khi push code lên nhánh main: restore -> build -> unit test
+name: CI - Library API
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Lấy source code từ repository về máy chạy (runner)
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      # 2. Cài .NET SDK 10
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # 3. Restore Dependencies: tải các NuGet package
+      - name: Restore dependencies
+        run: dotnet restore Azure_LibraryDocker.slnx
+
+      # 4. Build Project
+      - name: Build
+        run: dotnet build Azure_LibraryDocker.slnx --configuration Release --no-restore
+
+      # 5. Run Unit Test: có test thất bại thì bước này đỏ và pipeline báo lỗi
+      - name: Run unit tests
+        run: dotnet test Azure_LibraryDocker.slnx --configuration Release --no-build --verbosity normal

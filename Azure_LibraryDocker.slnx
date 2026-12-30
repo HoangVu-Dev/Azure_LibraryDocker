@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/Azure_LibraryManagement.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Azure_LibraryManagement.Tests/Azure_LibraryManagement.Tests.csproj" />
+  </Folder>
+</Solution>

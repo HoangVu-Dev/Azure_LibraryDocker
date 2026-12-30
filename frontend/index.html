@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Library Management</h1>
+    <p>Frontend (Nginx) → Backend (ASP.NET Core API) → SQL Server · chạy bằng Docker Compose</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Thêm thể loại</h2>
+      <form id="category-form" class="row">
+        <input id="category-name" placeholder="Tên thể loại, ví dụ: Văn học" required>
+        <button type="submit">Thêm thể loại</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Thêm sách</h2>
+      <form id="book-form" class="grid">
+        <label>Tên sách
+          <input id="title" required>
+        </label>
+        <label>Tác giả
+          <input id="author" required>
+        </label>
+        <label>Giá (VND)
+          <input id="price" type="number" min="1" step="1" required>
+        </label>
+        <label>Số lượng
+          <input id="quantity" type="number" min="0" step="1" required>
+        </label>
+        <label>Thể loại
+          <select id="category" required></select>
+        </label>
+        <button type="submit">Thêm sách</button>
+      </form>
+    </section>
+
+    <p id="message" role="status"></p>
+
+    <section class="card">
+      <div class="row between">
+        <h2>Danh sách sách</h2>
+        <button id="reload" class="secondary">↻ Tải lại</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Id</th><th>Tên sách</th><th>Tác giả</th><th class="num">Giá (VND)</th>
+            <th class="num">Số lượng</th><th>Thể loại</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="book-list"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
